@@ -30,6 +30,17 @@ h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:28px;letter-sp
 .note-entry p{font-size:13px;color:#646b63;margin:0 0 10px}
 .note-meta{display:flex;align-items:center;gap:15px;font-size:11px;color:var(--muted)}
 .note-meta a{font-size:12px}
+.note-title{display:flex;align-items:center;gap:9px}
+.note-icon{flex:none;opacity:.85}
+.note-description,.note-summary{margin-top:25px;max-width:680px}
+.note-entry h4{font-size:13px;font-weight:600;margin:0 0 9px;color:var(--text)}
+.note-entry .note-reference{font-size:11px;color:var(--muted);line-height:1.8}
+.note-reference a{color:var(--muted)}
+.note-summary ul{padding-left:1.3em;margin:0;font-size:13px;line-height:2;color:#646b63}
+.note-summary li{padding-left:3px;margin-bottom:12px;overflow-wrap:anywhere}
+.note-summary strong{font-weight:500;color:var(--text)}
+.page-link{display:inline-block;font-size:11px;margin-left:6px;white-space:nowrap}
+.note-entry .note-postscript{font-size:12px;margin-top:15px;color:var(--muted)}
 .site-footer{display:flex;justify-content:space-between;gap:20px;margin-top:60px;padding:22px 0 35px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .site-footer a{color:var(--muted);text-decoration:none}
 .about{max-width:660px;margin:35px auto 70px}
