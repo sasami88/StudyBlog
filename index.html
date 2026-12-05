@@ -11,7 +11,7 @@
   <div class="page">
     <header class="site-header">
       <a class="site-name" href="index.html">物理の勉強ノート</a>
-      <nav aria-label="メニュー"><a href="index.html" aria-current="page">ノート</a><a href="0_html/about.html">このサイトについて</a></nav>
+      <nav aria-label="メニュー"><a href="index.html" aria-current="page">ノート</a><a href="#subjects">分野から探す</a><a href="0_html/about.html">このサイトについて</a></nav>
     </header>
     <main>
       <figure class="cover"><img src="2_image/mountains.jpg" alt="雲のかかる山並みと、山道から景色を眺める人たち" width="2364" height="1774"><figcaption>勉強の記録、ときどき写真。</figcaption></figure>
@@ -20,7 +20,7 @@
         <p>勉強した内容を、PDFで置いていく場所です。<br>計算の途中や、考えたことも含めて残していこうと思います。</p>
       </section>
       <section class="archive" aria-labelledby="archive-title">
-        <div class="section-heading"><h2 id="archive-title">ノート一覧</h2><span>日付の新しい順</span></div>
+        <div class="section-heading"><h2 id="archive-title">最新のピックアップ</h2><a class="archive-jump" href="#subjects">分野別の一覧へ ↓</a></div>
         <article class="note-entry">
           <time datetime="2026-12-04">2026.12.04</time>
           <div>
@@ -47,6 +47,88 @@
             </section>
           </div>
         </article>
+      </section>
+      <section class="subject-library" id="subjects" aria-labelledby="subjects-title">
+        <div class="section-heading"><h2 id="subjects-title">分野から探す</h2><span>公開済み 2 / 全32テーマ</span></div>
+        <p class="library-intro">これまでのノートと、これから勉強して書きたいテーマ。PDFのあるものから読めます。</p>
+        <nav class="subject-index" aria-label="分野の目次"><a href="#measurement">測定装置・測定理論</a><a href="#transport">電気伝導</a><a href="#spin">スピントロニクス</a><a href="#superconductivity">超伝導</a><a href="#quantum">量子力学</a><a href="#field">場の量子論</a><a href="#solid">固体物理学基礎</a><a href="#semiconductor">半導体</a><a href="#topology">トポロジカル物性</a></nav>
+        <div class="subject-columns">
+          <section class="subject-group" id="measurement" aria-labelledby="measurement-title">
+            <h3 id="measurement-title"><img class="subject-icon" src="2_image/subjects/measurement.svg" alt="" width="40" height="40" loading="lazy"><span>測定装置・測定理論</span></h3>
+            <ul class="topic-list">
+              <li><a class="published-topic" href="1_pdf/20261204_RHEED.pdf"><img src="2_image/note.svg" alt="" width="18" height="21"><span>RHEED</span><span class="topic-status">PDF ↗</span></a></li>
+              <li><span class="planned-topic"><span>XRD/XRR</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>SC Magnet</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>MBE法</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>抵抗測定(2Tと4T)</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>ホール測定</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>MR測定</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="transport" aria-labelledby="transport-title">
+            <h3 id="transport-title"><img class="subject-icon" src="2_image/subjects/transport.svg" alt="" width="40" height="40" loading="lazy"><span>電気伝導</span></h3>
+            <ul class="topic-list">
+              <li><span class="planned-topic"><span>OHE</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>AHE</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>PHE</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>AMR</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>SMR</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>UMR</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>Weak Localization</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>Weak Anti Localization</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>Drude理論</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>Boltzmannの輸送方程式</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>久保公式とGreen関数法</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>近藤効果</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="spin" aria-labelledby="spin-title">
+            <h3 id="spin-title"><img class="subject-icon" src="2_image/subjects/spin.svg" alt="" width="40" height="40" loading="lazy"><span>スピントロニクス</span></h3>
+            <ul class="topic-list">
+              <li><span class="planned-topic"><span>spinとは何か</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>spin流とLLG方程式</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="superconductivity" aria-labelledby="superconductivity-title">
+            <h3 id="superconductivity-title"><img class="subject-icon" src="2_image/subjects/superconductivity.svg" alt="" width="40" height="40" loading="lazy"><span>超伝導</span></h3>
+            <ul class="topic-list">
+              <li><span class="planned-topic"><span>初期超伝導の現象論</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>GL理論</span><span class="topic-status">準備中</span></span></li>
+              <li><a class="published-topic" href="1_pdf/20260624_BCS.pdf"><img src="2_image/note.svg" alt="" width="18" height="21"><span>BCS理論</span><span class="topic-status">スライド PDF ↗</span></a></li>
+              <li><span class="planned-topic"><span>風変りな超伝導</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="quantum" aria-labelledby="quantum-title">
+            <h3 id="quantum-title"><img class="subject-icon" src="2_image/subjects/quantum.svg" alt="" width="40" height="40" loading="lazy"><span>量子力学</span></h3>
+            <p class="no-topics">テーマを考え中です。</p>
+          </section>
+          <section class="subject-group" id="field" aria-labelledby="field-title">
+            <h3 id="field-title"><img class="subject-icon" src="2_image/subjects/field.svg" alt="" width="40" height="40" loading="lazy"><span>場の量子論</span></h3>
+            <ul class="topic-list">
+              <li><span class="planned-topic"><span>第二量子化</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>量子電磁力学</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="solid" aria-labelledby="solid-title">
+            <h3 id="solid-title"><img class="subject-icon" src="2_image/subjects/solid.svg" alt="" width="40" height="40" loading="lazy"><span>固体物理学基礎</span></h3>
+            <ul class="topic-list">
+              <li><span class="planned-topic"><span>結晶学と群論</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>バンド理論</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>電気伝導入門</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="semiconductor" aria-labelledby="semiconductor-title">
+            <h3 id="semiconductor-title"><img class="subject-icon" src="2_image/subjects/semiconductor.svg" alt="" width="40" height="40" loading="lazy"><span>半導体</span></h3>
+            <ul class="topic-list">
+              <li><span class="planned-topic"><span>有効質量近似</span><span class="topic-status">準備中</span></span></li>
+              <li><span class="planned-topic"><span>典型的な半導体バンドとkp摂動</span><span class="topic-status">準備中</span></span></li>
+            </ul>
+          </section>
+          <section class="subject-group" id="topology" aria-labelledby="topology-title">
+            <h3 id="topology-title"><img class="subject-icon" src="2_image/subjects/topology.svg" alt="" width="40" height="40" loading="lazy"><span>トポロジカル物性</span></h3>
+            <p class="no-topics">テーマを考え中です。</p>
+          </section>
+        </div>
       </section>
     </main>
     <footer class="site-footer"><span>物理の勉強ノート</span><a href="0_html/about.html">このサイトについて</a></footer>
