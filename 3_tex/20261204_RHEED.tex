@@ -1,0 +1,361 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[top=22mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage{luatexja-fontspec}
+\setmainjfont{Yu Mincho}
+\usepackage{amsmath,amssymb,graphicx,tikz,booktabs,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={RHEED：逆格子とEwald球による回折像の理解}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small RHEED：逆格子と回折像}
+\fancyhead[R]{\small 学習ノート・清書版}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{4pt}
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\abstractname}{要旨}
+\newcommand{\ki}{\boldsymbol{k}_{\mathrm i}}
+\newcommand{\kf}{\boldsymbol{k}_{\mathrm f}}
+\newcommand{\qv}{\boldsymbol q}
+\newcommand{\av}{\boldsymbol a}
+\newcommand{\bv}{\boldsymbol b}
+\tikzset{>=Stealth,every node/.style={font=\small}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries RHEED：逆格子とEwald球による回折像の理解}\\[7pt]
+Reflection High-Energy Electron Diffraction\\[7pt]
+{\small 学習ノートの清書・原本記録日：2026年12月4日}
+\end{center}
+\begin{abstract}
+反射高速電子線回折（RHEED）の回折像を、散乱波の干渉、逆格子およびEwald球の
+幾何学から整理する。位相差から回折条件を導き、実格子の次元に応じて逆空間の
+許容集合が平面・ロッド・点となることを示す。次に弾性散乱条件を導入し、
+二次元表面とLaue zoneの対応を考察する。最後に有限サイズの表面と三次元島状成長が
+筋状・点状の像に対応する理由を述べる。本稿は手書きノートを再構成した学習資料であり、
+新規の実験結果や回折強度の定量解析を報告するものではない。
+\end{abstract}
+\noindent\textbf{キーワード：}RHEED、干渉条件、逆格子ロッド、Ewald球、薄膜成長
+
+\section{測定配置と散乱波の位相差}
+RHEEDでは高エネルギーの電子線を結晶表面に浅い角度で入射させ、回折電子を
+スクリーンで観測する（図\ref{fig:geometry}）。表面近傍の原子配列に敏感であり、
+原本では二次元格子を出発点に回折像を考えている\cite{note}。
+以下は単一散乱に基づく幾何学的説明である。この近似の位置づけについては
+文献\cite{kokosza}も参照されたい。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.8]
+\fill[gray!12] (0,0) rectangle (7,-.4);
+\draw[thick] (0,0)--(7,0);
+\draw[thick] (7.4,-.6)--(7.4,2.2);
+\node[rotate=90] at (7.8,.7) {スクリーン};
+\draw[->,thick] (-1.4,1.3)--(2.2,0) node[midway,above] {$\ki$};
+\draw[->,thick] (2.2,0)--(7.3,1.1) node[midway,above] {$\kf$};
+\draw[->] (2.2,0)--(7.3,1.9);
+\node at (-1.1,1.8) {電子銃};
+\node at (3.5,-.8) {試料表面};
+\end{tikzpicture}
+\caption{測定配置の模式図。原本の装置図を再描画した。}
+\label{fig:geometry}
+\end{figure}
+
+波数ベクトルは進行方向を向き、大きさは$2\pi/\lambda$である。
+原点と格子ベクトル$\av$だけ離れた位置からの散乱波の位相差は
+\begin{equation}
+\Delta\phi=(\ki-\kf)\cdot\av=-\qv\cdot\av,\qquad
+\qv\equiv\kf-\ki .
+\label{eq:phase}
+\end{equation}
+本稿では散乱ベクトルを$\kf-\ki$に統一する。
+整数の符号を付け替えると、強め合う条件は
+\begin{equation}
+\boxed{\qv\cdot\av=2\pi h,\qquad h\in\mathbb Z}
+\label{eq:condition}
+\end{equation}
+である。これは三次元の内積であり、$\ki,\kf,\av$が同一平面上に
+あることを仮定する必要はない。図で同一平面に描くのは説明のためである。
+
+\newpage
+\section{格子の次元と逆空間}
+\subsection{一次元格子：平面の集まり}
+$\av=(a,0,0)$、原子位置$\boldsymbol R_m=m\av$とする。
+$\qv=(q_x,q_y,q_z)$を式\eqref{eq:condition}に代入すると
+\begin{equation}
+q_x=\frac{2\pi h}{a},\qquad q_y,q_z\text{ は任意}.
+\label{eq:1d}
+\end{equation}
+許容集合は三次元逆空間で間隔$2\pi/a$の平面群となる。
+この段階では弾性散乱の制約を課していないため、実際の散乱方向が
+平面全体を埋めるという意味ではない。
+
+\subsection{二次元格子：逆格子ロッド}
+直交する$\av=(a,0,0)$、$\bv=(0,b,0)$を用い、
+$\boldsymbol R_{mn}=m\av+n\bv$とする。同じ原子列内の干渉と
+異なる原子列間の干渉を同時に満たす条件は
+\begin{equation}
+\qv\cdot\av=2\pi h,\qquad \qv\cdot\bv=2\pi k .
+\end{equation}
+したがって
+\begin{equation}
+q_x=\frac{2\pi h}{a},\qquad q_y=\frac{2\pi k}{b},
+\qquad q_z\text{ は任意}.
+\label{eq:2d}
+\end{equation}
+二つの平面群の交線は、表面法線方向に延びる逆格子ロッドとなる。
+
+\subsection{三次元格子：逆格子点}
+さらに$\boldsymbol c=(0,0,c)$方向に周期性が加わると
+\begin{equation}
+q_x=\frac{2\pi h}{a},\qquad q_y=\frac{2\pi k}{b},\qquad
+q_z=\frac{2\pi l}{c},\qquad h,k,l\in\mathbb Z .
+\end{equation}
+許容集合は離散的な逆格子点となる。具体式は直交格子に対するものである。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.72]
+\foreach \x in {0,1,2}{\filldraw[fill=gray!10] (\x,0)--(\x+.5,.5)--(\x+.5,2.5)--(\x,2)--cycle;}
+\node at (1.2,-.7) {一次元：平面};
+\begin{scope}[xshift=5cm]
+\foreach \x in {0,1,2}{\foreach \y in {0,.5}{\draw[thick] (\x+\y,\y)--(\x+\y,2+\y);}}
+\node at (1.2,-.7) {二次元：ロッド};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\foreach \x in {0,1,2}{\foreach \y in {0,.5}{\foreach \z in {0,1,2}{\fill (\x+\y,\z+\y) circle(2pt);}}}
+\node at (1.2,-.7) {三次元：点};
+\end{scope}
+\end{tikzpicture}
+\caption{実格子の次元と三次元逆空間における許容集合の対応。}
+\label{fig:dimension}
+\end{figure}
+
+
+\newpage
+\section{弾性散乱条件とEwald球}
+\subsection{球面と逆格子の交点}
+弾性回折成分では入射・出射波数の大きさが等しい。
+\begin{equation}
+|\ki|=|\kf|=K=\frac{2\pi}{\lambda}.
+\label{eq:elastic}
+\end{equation}
+原本は非弾性散乱の例としてラマン散乱・Compton散乱も挙げている。
+ここでは式\eqref{eq:elastic}を満たす成分に注目する。
+$\kf=\ki+\qv$より
+\begin{equation}
+|\ki+\qv|=K .
+\label{eq:ewald}
+\end{equation}
+これは$\qv$空間で中心$-\ki$、半径$K$のEwald球である。
+逆格子ロッドとの交点が、弾性回折を許す散乱ベクトルを与える。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-3.5,0)--(3.6,0) node[right] {$q_x$};
+\draw[->] (1.8,-2.1)--(1.8,3.1) node[above] {$q_z$};
+\draw[thick] (0,.5) circle(1.868);
+\fill (0,.5) circle(2pt) node[above left] {$-\ki$};
+\foreach \x in {-1.5,-.5,.7,1.8}{\draw[gray] (\x,-1.8)--(\x,2.8);}
+\foreach \x/\z in {-1.5/1.613,-.5/2.300,.7/2.232,1.8/1.000}{\fill (\x,\z) circle(2.7pt);}
+\draw[->,thick] (1.8,0)--(.7,2.232) node[midway,right] {$\qv$};
+\draw[->,dashed] (0,.5)--(1.8,0) node[midway,below] {$\ki$};
+\draw[->,thick] (0,.5)--(.7,2.232) node[midway,left] {$\kf$};
+\node[below right] at (1.8,0) {$O$};
+\node at (-3,2.5) {逆格子ロッド};
+\end{tikzpicture}
+\caption{Ewald構成の断面模式図。中心から原点までが$\ki$、中心から交点までが$\kf$。
+ベクトル関係を見やすくするため入射角は誇張している。}
+\label{fig:ewald}
+\end{figure}
+
+\subsection{一次元格子における円の集合}
+式\eqref{eq:1d}から$k_{\mathrm f,x}=k_{\mathrm i,x}+2\pi h/a$。
+式\eqref{eq:elastic}を課すと
+\begin{equation}
+k_{\mathrm f,y}^{\,2}+k_{\mathrm f,z}^{\,2}
+=K^2-\left(k_{\mathrm i,x}+\frac{2\pi h}{a}\right)^2 .
+\label{eq:circle}
+\end{equation}
+右辺が正なら固定した$h$の許容方向は円、ゼロなら一点、負なら交点なしとなる。
+平面群のうち、球面と交わる部分だけが弾性回折の方向として許される。
+
+\newpage
+\section{表面格子、Laue zoneとスクリーン像}
+\subsection{無限に広い二次元表面}
+原本は浅い入射角による表面感度を「1--3層」と表現している。
+これは概念的な目安として扱い、侵入深さが条件によらず一定とは解釈しない。
+fcc結晶の(001)面について、面内の$[110]$・$[1\bar10]$方向に沿う
+原子列と電子線の方位を考える。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.72]
+\foreach \x in {0,1,2,3,4}{\foreach \y in {0,1,2}{\fill (\x,\y) circle(2.5pt);}}
+\draw[->] (0,-.6)--(4.6,-.6) node[right] {$[1\bar10]$};
+\draw[->] (-.6,0)--(-.6,2.6) node[above] {$[110]$};
+\node at (2,-1.3) {(001)面の原子配列};
+\begin{scope}[xshift=8cm]
+\foreach \y in {0,1,2}{\draw[dashed] (-.3,\y)--(4.3,\y);
+\foreach \x in {0,1,2,3,4}{\draw[thick] (\x,\y-.16)--(\x,\y+.16);}}
+\draw[->,thick] (2,3.3)--(2,2.5) node[midway,right] {入射方位};
+\node[right] at (4.4,0) {第0};
+\node[right] at (4.4,1) {第1};
+\node[right] at (4.4,2) {第2};
+\node at (2,-1.3) {ロッドの面内配置};
+\end{scope}
+\end{tikzpicture}
+\caption{表面配列とLaue zoneの概念図。右図は入射方位に垂直な面ごとにロッドを分類する。
+第0面は原点を含む。}
+\label{fig:laue}
+\end{figure}
+
+Laue zoneは、入射方位に沿う逆格子成分を固定した面ごとに分類できる。
+原点を含む面が第0 Laue zoneに対応する。この面は入射方位に
+\textbf{垂直}であり、原本の「平行」という文言を図の幾何学と整合させた。
+
+\subsection{Laue円の半径と投影}
+表面を$xy$面、入射角を$\theta_0$として
+$\ki=(K\cos\theta_0,0,-K\sin\theta_0)$とする。
+面$q_x=-G_m$とEwald球の交線は
+\begin{equation}
+q_y^2+(q_z-K\sin\theta_0)^2
+=K^2-(K\cos\theta_0-G_m)^2 .
+\end{equation}
+したがって半径は
+\begin{equation}
+r_m=\sqrt{K^2\sin^2\theta_0+2KG_m\cos\theta_0-G_m^2},
+\qquad r_0=K\sin\theta_0 .
+\label{eq:radius}
+\end{equation}
+これは原本の$R_0,R_1$に対応し、$G_1$は原本の$B_{01}$に相当する。
+スクリーンには$\kf$の方向に回折点が投影され、直接ビーム、shadow edge、
+Laue zoneに沿う点列の位置関係が現れる。
+
+説明の補足として、試料から距離$D$の面$x=D$への投影は
+\begin{equation}
+Y=D\frac{k_{\mathrm f,y}}{k_{\mathrm f,x}},\qquad
+Z=D\frac{k_{\mathrm f,z}}{k_{\mathrm f,x}} .
+\end{equation}
+これにより逆空間の円と検出面上の像を区別できる。
+この座標による投影式は原本の図を明確にするための補足である。
+
+\newpage
+\section{有限サイズと成長形態の対応}
+\subsection{有限の二次元結晶とストリーク}
+無限の理想表面では逆格子ロッドは無限に細い。
+面内の結晶サイズが有限になるとピークに幅が生じ、ロッドは有限の太さをもつ。
+原本は散乱振幅の計算には立ち入らず、この広がりとEwald球の交わりで
+筋状の像を説明している。浅い入射角では球面が太いロッドを細長く切り取ることで、
+スクリーン上にストリークが現れうる。
+
+MBE成長中のストリークは、平坦な二次元的表面を示唆する指標の一つである。
+像の形だけから成長様式を一意に断定するものではない。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.8]
+\foreach \x in {0,1,2}{\draw[thin] (\x,0)--(\x,2);}
+\draw[->] (2.7,1)--(3.7,1);
+\foreach \x in {4.5,5.5,6.5}{\filldraw[fill=gray!20] (\x-.13,0) rectangle (\x+.13,2);}
+\node at (1,-.5) {無限サイズ};
+\node at (5.5,-.5) {有限サイズ};
+\end{tikzpicture}
+\caption{有限サイズに伴う逆格子ロッドの広がり。原本の模式図を再描画した。}
+\label{fig:finite}
+\end{figure}
+
+\subsection{三次元島状成長とスポット}
+三次元的な島状構造を電子が透過して回折する場合には、
+三次元格子による回折として扱える。有限サイズによって逆格子点が広がり、
+Ewald球との交わりがスポット状の像に対応する。
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.8]
+\draw (0,0) rectangle (3,2.2);
+\foreach \x in {.6,1.5,2.4}{\draw[line width=3pt,gray] (\x,.3)--(\x,1.9);}
+\draw[->] (3.3,1.1)--(4.1,1.1);
+\draw (4.4,0) rectangle (7.4,2.2);
+\foreach \x in {5,5.9,6.8}{\draw[line width=1.8pt,gray!65] (\x,.3)--(\x,1.9);
+\foreach \y in {.5,1.1,1.7}{\fill (\x,\y) circle(3pt);}}
+\draw[->] (7.7,1.1)--(8.5,1.1);
+\draw (8.8,0) rectangle (11.8,2.2);
+\foreach \x in {9.4,10.3,11.2}{\foreach \y in {.5,1.1,1.7}{\fill (\x,\y) circle(3pt);}}
+\node at (1.5,-.5) {二次元的成長};
+\node at (5.9,-.5) {島の形成};
+\node at (10.3,-.5) {三次元的成長};
+\end{tikzpicture}
+\caption{ストリークからスポットへの変化を表す概念図。
+原本の写真に示された傾向を模式化しており、実測データではない。}
+\label{fig:growth}
+\end{figure}
+
+\section{表面再構成への導入}
+原本の最後では、典型的な半導体の表面再構成と信号について考え始めている。
+結晶内部の原子は周囲と共有結合を形成するが、表面には結合相手のない
+未結合手（dangling bond）が生じる。原本はこの導入で終わっているため、
+再構成の具体例や回折信号の導出は追加しない。
+
+\newpage
+\section{まとめ}
+原子列による干渉条件と弾性散乱条件は、異なる制約である。
+前者が逆格子の許容集合を与え、後者がEwald球との交点を選択する。
+二次元表面のロッドと三次元結晶の点、さらに有限サイズによる広がりを区別すると、
+原本で扱うストリーク・スポットの見方を統一的に整理できる。
+
+\appendix
+\section{原本との対応と修正記録}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{20mm}p{30mm}p{85mm}}
+\toprule
+原本 & 清書版 & 内容\\
+\midrule
+p.2 & 第1節 & 装置配置、位相差、回折条件、内積の三次元性\\
+pp.3--4 & 第2・3節 & 一次元格子、平面群、弾性散乱、円の集合\\
+pp.4--5 & 第2・3節 & 二・三次元格子、ロッド、Ewald球\\
+p.6 & 第4節 & fcc(001)、Laue zone、半径、投影\\
+p.7 & 第5・6節 & 有限サイズ、島状成長、表面再構成の導入\\
+\bottomrule
+\end{tabular}
+\caption{原本との対応。節構成と式番号は論文調に再整理した。}
+\end{table}
+\begin{enumerate}
+\item \textbf{散乱ベクトルの符号。}
+原本p.2では$\qv=\ki-\kf$、p.5--6のEwald構成では$\qv=\kf-\ki$が使われる。
+本稿は後者に統一した。位相差は式\eqref{eq:phase}の負符号を伴うが、
+整数の符号を付け替えれば干渉条件は同じである。
+$k_{\mathrm f,x}$と球の中心$-\ki$もこの定義に合わせた。
+\item \textbf{Laue zoneの面。}
+原本p.6の「電子線の向きに平行な面」を、原図と円の半径の式に整合するよう
+「入射方位に垂直な面」に修正した。$q_x$を固定した面と明示した。
+\item \textbf{記号。}
+波数の大きさを$K$、逆格子指数を$h,k,l$、Laue円の半径を$r_m$とした。
+原本の$R$（球の半径）と$\boldsymbol R_{mn}$（原子位置）を区別した。
+\item \textbf{説明。}
+「1--3層」を条件によらない探査深さとは扱わず、ストリークを二次元成長の
+唯一の証拠としない表現にした。弾性回折の幾何学と実際の散乱過程を区別した。
+\item \textbf{補足と図。}
+式\eqref{eq:radius}の座標設定とスクリーン投影式を補足した。
+図は原本の概念を再描画した。貼付写真は出典が原本に記載されていないため再転載せず、
+図\ref{fig:growth}の模式図に置き換えた。
+未完の表面再構成の議論を補完してはいない。
+\end{enumerate}
+\begin{thebibliography}{9}
+\bibitem{note}
+手書き学習ノート「RHEED」、2026年12月4日、全7ページ。
+ファイル：\texttt{20261204\_RHEED.pdf}。
+\bibitem{kokosza}
+Ł. Kokosza, J. Pawlak, Z. Mitura, and M. Przybylski,
+Simplified Determination of RHEED Patterns and Its Explanation Shown with the Use of 3D Computer Graphics.
+\textit{Materials} \textbf{14}(11), 3056 (2021).
+\href{https://doi.org/10.3390/ma14113056}{doi:10.3390/ma14113056}.
+\end{thebibliography}
+\end{document}
+
