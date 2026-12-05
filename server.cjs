@@ -15,7 +15,7 @@ const server = http.createServer((request, response) => {
   }
   fs.readFile(filename, (error, data) => {
     if (error) { response.writeHead(error.code === 'ENOENT' ? 404 : 500); response.end('Unable to read file'); return; }
-    response.writeHead(200, { 'Content-Type': contentType, 'X-Content-Type-Options': 'nosniff' });
+    response.writeHead(200, { 'Content-Type': contentType, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' });
     response.end(request.method === 'HEAD' ? undefined : data);
   });
 });
