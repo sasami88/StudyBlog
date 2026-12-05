@@ -1,0 +1,224 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{luatexja-fontspec}
+\setmainjfont{Yu Mincho}
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\ee}{e_0}
+\begin{document}
+\begin{center}
+{\LARGE Hall bar 測定}\\[6pt]
+{\large 縦抵抗・ホール抵抗とキャリア密度・移動度}\\[5pt]
+2026年12月5日 学習ノート／LaTeX清書版
+\end{center}
+原本の本文（2--5ページ）の導出順・式番号を保って清書した。
+配線図は原図を使用し、概念図は描き直した。修正点は末尾に記す。
+\section*{1. 測定配置と通常のホール効果（OHE）}
+\begin{minipage}{.44\textwidth}
+\includegraphics[page=2,trim=0 678 350 0,clip,width=\linewidth]{../1_pdf/20261205_HallBar_measurements.pdf}
+\end{minipage}\hfill
+\begin{minipage}{.52\textwidth}
+右手系の座標を用いる。
+\[
+\boldsymbol I=I_x\boldsymbol e_x,\qquad
+\boldsymbol B=B_z\boldsymbol e_z.
+\]
+$I_+,I_-$を定電流源の正・負端子につなぐ。
+試料幅を$w$、厚さを$t$、縦方向の電圧端子間距離を$\ell$とする。
+\end{minipage}
+
+まず正孔（hole）を考える。正孔は電流と同じ$+x$方向に進み、
+ローレンツ力$\boldsymbol F=\ee\boldsymbol v\times\boldsymbol B$を$-y$方向に受ける。
+この側に正電荷が蓄積して$+y$方向の電場が生じる。
+定常状態では電気力と磁気力がつり合い、
+\begin{equation}E_y=vB_z. \tag{1}\end{equation}
+ここで$\ee>0$は電気素量、$v$は正孔のドリフト速度である。
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.65]
+\draw[->] (0,0)--(0,1) node[above] {$\ee E_y$};
+\draw[->] (0,0)--(0,-1) node[below] {$\ee vB_z$};
+\draw[->] (.2,0)--(1.7,0) node[right] {$\boldsymbol v$};
+\node at (-.5,0) {$+$};
+\node[anchor=west] at (3,0) {定常状態：二つの力がつり合う};
+\end{tikzpicture}
+\end{center}
+原図の③・④側の電位が高くなる。電圧計は次のようにつなぐ。
+\[
+V_{\mathrm{Hall}}:\ \mathrm{high}=③,\ \mathrm{low}=①,\qquad
+V_{\mathrm{4T}}:\ \mathrm{high}=①,\ \mathrm{low}=②.
+\]
+電流密度と電場を一様と仮定し、抵抗率テンソルを
+\[
+\begin{pmatrix}E_x\\E_y\end{pmatrix}
+=\begin{pmatrix}\rho_{xx}&\rho_{xy}\\\rho_{yx}&\rho_{yy}\end{pmatrix}
+\begin{pmatrix}j_x\\j_y\end{pmatrix}
+\]
+と定義する。今回は$j_y=0$なので
+\begin{equation}E_x=\rho_{xx}j_x,\qquad E_y=\rho_{yx}j_x. \tag{2}\end{equation}
+$\rho_{xx}$は縦抵抗率、$\rho_{yx}$はホール抵抗率に対応する。
+抵抗率の単位は$\Omega\,\mathrm m$で、抵抗との関係は
+$R=\rho\ell/S$（$S$は断面積）である。
+
+\newpage
+\section*{2. ホール係数と測定電圧の関係}
+正孔の電流密度は$j_x=\ee nv$と書ける。$n$は体積キャリア密度である。
+式(1)、(2)から
+\begin{equation}E_y=\frac{j_x}{\ee n}B_z, \tag{3}\end{equation}
+\begin{equation}\rho_{yx}=\frac{B_z}{\ee n}=R_HB_z,\qquad R_H=\frac{1}{\ee n}. \tag{4}\end{equation}
+$R_H$はホール係数である。電子の場合は$\rho_{yx}=B_z/(-\ee n)$となる。
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.7]
+\draw[->] (-2,0)--(2,0) node[right] {$B_z$};
+\draw[->] (0,-1.1)--(0,1.5) node[above] {$\rho_{yx}$};
+\draw[thick] (-1.6,-.9)--(1.6,.9);
+\node at (1.7,1.5) {正孔};
+\begin{scope}[xshift=7cm]
+\draw[->] (-2,0)--(2,0) node[right] {$B_z$};
+\draw[->] (0,-1.1)--(0,1.5) node[above] {$\rho_{yx}$};
+\draw[thick] (-1.6,.9)--(1.6,-.9);
+\node at (1.7,1.5) {電子};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+単一キャリアのモデルでは、傾きの符号と大きさからキャリアの種類と密度が分かる。
+次元解析では、$[B]=\mathrm{N/(A\,m)}$、$[q]=\mathrm{A\,s}$、
+$[n]=\mathrm{m^{-3}}$より
+\[
+\left[\frac{B}{qn}\right]
+=\frac{\mathrm{N\,m^2}}{\mathrm{A^2\,s}}
+=\frac{\mathrm{V\,m}}{\mathrm A}=\Omega\,\mathrm m
+\]
+となる。
+
+\subsection*{実験で測定する量との対応}
+符号付き電荷を$q$とする（正孔：$q=+\ee$、電子：$q=-\ee$）。
+$E_y=V_{\mathrm{Hall}}/w$、$j_x=I_x/(wt)$を用いると
+\[
+\frac{V_{\mathrm{Hall}}}{w}=\frac{1}{qn}\frac{I_x}{wt}B_z,
+\]
+\begin{equation}V_{\mathrm{Hall}}=\frac{I_x}{qnt}B_z. \tag{5}\end{equation}
+ホール抵抗$R_{yx}=V_{\mathrm{Hall}}/I_x$は$R_{yx}=B_z/(nqt)$となる。
+\begin{equation}
+\rho_{yx}=\frac{E_y}{j_x}
+=\frac{V_{\mathrm{Hall}}}{w}\frac{wt}{I_x}
+=\frac{V_{\mathrm{Hall}}}{I_x}t\quad[\Omega\,\mathrm m]. \tag{6}
+\end{equation}
+また$E_x=V_{\mathrm{4T}}/\ell$より
+\begin{equation}
+\rho_{xx}=\frac{E_x}{j_x}
+=\frac{V_{\mathrm{4T}}}{\ell}\frac{wt}{I_x}
+=\frac{V_{\mathrm{4T}}}{I_x}\frac{wt}{\ell}
+\quad[\Omega\,\mathrm m]. \tag{7}
+\end{equation}
+
+\newpage
+\section*{3. 縦抵抗率と移動度：Drude模型}
+Drude模型は金属の電気伝導に関する古典的な模型である。
+キャリアを自由粒子として扱い、不純物やフォノンによる散乱で運動量を失う効果を
+緩和時間$\tau$を用いて現象論的に取り入れる。
+\begin{equation}
+m^*\frac{d\boldsymbol v}{dt}
+=q\boldsymbol E-\frac{m^*\boldsymbol v}{\tau}. \tag{8}
+\end{equation}
+$m^*$：有効質量、$\tau$：運動量緩和時間、$q$：電荷、
+$\boldsymbol v$：ドリフト速度である。
+定常状態$d\boldsymbol v/dt=0$では$q\boldsymbol E=m^*\boldsymbol v/\tau$なので
+\begin{equation}\boldsymbol v=\frac{q\tau}{m^*}\boldsymbol E. \tag{9}\end{equation}
+移動度を正の量
+\[
+\mu=\frac{\ee\tau}{m^*}
+\]
+として定義する。これはキャリアが電場に対してどれだけ動きやすいかを表す。
+$\boldsymbol j=nq\boldsymbol v$より、
+\[
+\boldsymbol j=\frac{nq^2\tau}{m^*}\boldsymbol E
+=\frac{n\ee^2\tau}{m^*}\boldsymbol E
+=n\ee\mu\boldsymbol E.
+\]
+したがって
+\begin{equation}\rho_{xx}=\frac{1}{n\ee\mu}. \tag{10}\end{equation}
+縦抵抗率は、キャリアの数（密度$n$）と動きやすさ（移動度$\mu$）で決まる。
+
+\subsection*{磁場中の抵抗率テンソル}
+磁場中の運動方程式は
+\[
+m^*\frac{d\boldsymbol v}{dt}
+=q(\boldsymbol E+\boldsymbol v\times\boldsymbol B)
+-\frac{m^*\boldsymbol v}{\tau}.
+\]
+定常状態で変形すると
+\[
+\boldsymbol E=\frac{m^*\boldsymbol v}{q\tau}
+-\boldsymbol v\times\boldsymbol B.
+\]
+$\boldsymbol v=\boldsymbol j/(nq)$を代入して
+\begin{equation}
+\boldsymbol E=\frac{m^*}{nq^2\tau}\boldsymbol j
+-\frac{1}{nq}\boldsymbol j\times\boldsymbol B
+=\frac{1}{n\ee\mu}\boldsymbol j
+-\frac{1}{nq}\boldsymbol j\times\boldsymbol B. \tag{11}
+\end{equation}
+磁場が$z$方向なら、
+\[
+\boldsymbol j\times\boldsymbol B
+=\begin{pmatrix}j_yB_z\\-j_xB_z\\0\end{pmatrix}.
+\]
+よって
+\begin{equation}
+\begin{pmatrix}E_x\\E_y\end{pmatrix}
+=\begin{pmatrix}
+\dfrac{1}{n\ee\mu}&-\dfrac{B_z}{nq}\\[5pt]
+\dfrac{B_z}{nq}&\dfrac{1}{n\ee\mu}
+\end{pmatrix}\begin{pmatrix}j_x\\j_y\end{pmatrix}. \tag{12}
+\end{equation}
+
+\newpage
+\section*{4. 測定データからキャリア密度・移動度を求める}
+縦電圧$V_{xx}=V_{\mathrm{4T}}$とホール電圧を、次のように抵抗率へ換算する。
+\[
+V_{xx}\ \longrightarrow\
+\rho_{xx}=\frac{V_{\mathrm{4T}}}{I_x}\frac{wt}{\ell},
+\qquad
+V_{\mathrm{Hall}}\ \longrightarrow\
+\rho_{yx}=\frac{V_{\mathrm{Hall}}}{I_x}t .
+\]
+ホール抵抗率の磁場依存性を
+\[
+\rho_{yx}=R_HB_z+b
+\]
+で直線フィットする。$b$は切片であり、傾き$R_H$から
+\[
+\boxed{n=\frac{1}{\ee|R_H|}}
+\]
+としてキャリア密度が求まる。
+ゼロ磁場での縦抵抗率は
+\[
+\rho_{xx}(B=0)=\frac{1}{n\ee\mu}
+\]
+なので、
+\[
+\boxed{\mu=\frac{1}{n\ee\rho_{xx}(0)}
+=\frac{|R_H|}{\rho_{xx}(0)}} .
+\]
+以上は原本で扱う単一キャリアの通常のホール効果・Drude模型に基づく。
+複数キャリアや異常ホール効果への拡張は、このノートの範囲外である。
+
+\section*{清書時の修正・表記の整理}
+\begin{itemize}
+\item 原本4ページの式(12)は、非対角成分が両方とも$+B_z/(nq)$と読める。
+直前の式(11)と$\boldsymbol j\times\boldsymbol B$の成分表示に従い、
+右上を$-B_z/(nq)$へ修正した。左下は原本どおりであり、
+$\rho_{xy}=-\rho_{yx}$となる。
+\item 原本2ページの「Hall抵抗」の図は縦軸が
+$\rho_{yx}\,[\Omega\,\mathrm m]$なので、本文では「ホール抵抗率」と表記した。
+$R_{yx}$（抵抗）と$\rho_{yx}$（抵抗率）を区別した。
+\item 原本の英語の綴りや表記揺れを整理した。
+電気素量$\ee>0$と符号付き電荷$q=\pm\ee$を明示した。
+\item 原本の内容に沿って節見出し・単位・変数の説明を整理した。
+装飾的な表紙は省略し、配線図は原本の図を再利用した。
+正孔の力のつり合いとホール抵抗率のグラフは描き直した。
+\end{itemize}
+\end{document}
+

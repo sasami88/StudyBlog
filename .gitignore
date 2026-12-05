@@ -5,3 +5,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
