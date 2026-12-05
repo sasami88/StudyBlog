@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="物理学を勉強したノートをPDFでまとめています。">
   <title>物理の勉強ノート</title>
-  <link rel="stylesheet" href="0_html/style.css">
+  <link rel="stylesheet" href="0_html/style.css?v=20261205-2">
 </head>
 <body>
   <div class="page">
@@ -21,14 +21,44 @@
       </section>
       <section class="archive" aria-labelledby="archive-title">
         <div class="section-heading"><h2 id="archive-title">最新のピックアップ</h2><a class="archive-jump" href="#subjects">分野別の一覧へ ↓</a></div>
-        <article class="note-entry">
+        <article class="note-entry" id="hallbar-note">
+          <time datetime="2026-12-05">2026.12.05</time>
+          <div>
+            <h3 class="note-title"><img class="note-icon" src="2_image/note.svg" alt="" width="24" height="28"><a href="1_pdf/20261205_HallBar_measurements.pdf">ホールバー測定</a></h3>
+            <p>縦抵抗とホール抵抗から、キャリアの種類・密度・移動度を求める。</p>
+            <div class="note-meta">
+              <span>5ページ · PDF / 約7.4 MB</span>
+              <a href="1_pdf/20261205_HallBar_measurements.pdf">手書き版PDF</a>
+              <a href="1_pdf/20261205_HallBar_measurements_typeset.pdf">LaTeX清書版PDF</a>
+              <a href="3_tex/20261205_HallBar_measurements.tex" download>TeXソース</a>
+            </div>
+            <section class="note-description" aria-labelledby="hallbar-intro">
+              <h4 id="hallbar-intro">ホールバー測定とは</h4>
+              <p>ホールバーは、細長い試料に電流端子と電圧端子を設けた測定用の形状です。試料の長手方向に電流を流し、電流に沿った縦方向の電圧と、横方向のホール電圧を測ります。磁場を変えながら測定することで、縦抵抗とホール抵抗の磁場依存性を調べられます。</p>
+              <p class="note-reference">参考：<a href="https://www.lakeshore.com/docs/default-source/software/manuals/hall-system-manual/m91-manual.pdf#page=29">Lake Shore：ホールバーの測定方法</a></p>
+            </section>
+            <section class="note-summary" aria-labelledby="hallbar-summary">
+              <h4 id="hallbar-summary">このノートで整理したこと</h4>
+              <ul>
+                <li><strong>配線と通常のホール効果</strong> — 電流・磁場・電圧端子の向きを図で確認し、ローレンツ力と電場のつり合いからホール電場を考える。電子と正孔でホール係数の符号が変わることも整理する。<a class="page-link" href="1_pdf/20261205_HallBar_measurements.pdf#page=2">pp.2–3</a></li>
+                <li><strong>測定電圧から抵抗率へ</strong> — 試料の幅・厚さ・電圧端子間距離を使って、ホール電圧と4端子電圧をそれぞれ横抵抗率・縦抵抗率に換算する。抵抗と抵抗率の違いを単位とともに確かめる。<a class="page-link" href="1_pdf/20261205_HallBar_measurements.pdf#page=3">p.3</a></li>
+                <li><strong>Drude模型と移動度</strong> — 有効質量と緩和時間を含む運動方程式から、ドリフト速度・移動度・縦抵抗率の関係を導く。さらに磁場中の抵抗率テンソルを整理する。<a class="page-link" href="1_pdf/20261205_HallBar_measurements.pdf#page=3">pp.3–4</a></li>
+                <li><strong>測定データの解析</strong> — 横抵抗率の磁場依存性を直線でフィットし、傾きであるホール係数からキャリア密度を求める。ゼロ磁場の縦抵抗率と組み合わせ、移動度を算出する。<a class="page-link" href="1_pdf/20261205_HallBar_measurements.pdf#page=4">pp.4–5</a></li>
+              </ul>
+              <p class="note-postscript">ここでは、単一種類のキャリアを仮定した通常のホール効果とDrude模型を扱っています。</p>
+            </section>
+          </div>
+        </article>
+        <article class="note-entry" id="rheed-note">
           <time datetime="2026-12-04">2026.12.04</time>
           <div>
             <h3 class="note-title"><img class="note-icon" src="2_image/note.svg" alt="" width="24" height="28"><a href="1_pdf/20261204_RHEED.pdf">RHEED</a></h3>
             <p>回折の条件から、スクリーンに映る点や筋の意味を考える。</p>
             <div class="note-meta">
               <span>7ページ · PDF / 約17 MB</span>
-              <a href="1_pdf/20261204_RHEED.pdf">PDFを読む</a>
+              <a href="1_pdf/20261204_RHEED.pdf">手書き版PDF</a>
+              <a href="1_pdf/20261204_RHEED_typeset.pdf">LaTeX清書版PDF</a>
+              <a href="3_tex/20261204_RHEED.tex" download>TeXソース</a>
             </div>
             <section class="note-description" aria-labelledby="rheed-intro">
               <h4 id="rheed-intro">RHEEDとは</h4>
@@ -49,19 +79,19 @@
         </article>
       </section>
       <section class="subject-library" id="subjects" aria-labelledby="subjects-title">
-        <div class="section-heading"><h2 id="subjects-title">分野から探す</h2><span>公開済み 2 / 全32テーマ</span></div>
+        <div class="section-heading"><h2 id="subjects-title">分野から探す</h2><span>公開済み 3 / 全32テーマ</span></div>
         <p class="library-intro">これまでのノートと、これから勉強して書きたいテーマ。PDFのあるものから読めます。</p>
         <nav class="subject-index" aria-label="分野の目次"><a href="#measurement">測定装置・測定理論</a><a href="#transport">電気伝導</a><a href="#spin">スピントロニクス</a><a href="#superconductivity">超伝導</a><a href="#quantum">量子力学</a><a href="#field">場の量子論</a><a href="#solid">固体物理学基礎</a><a href="#semiconductor">半導体</a><a href="#topology">トポロジカル物性</a></nav>
         <div class="subject-columns">
           <section class="subject-group" id="measurement" aria-labelledby="measurement-title">
             <h3 id="measurement-title"><img class="subject-icon" src="2_image/subjects/measurement.svg" alt="" width="40" height="40" loading="lazy"><span>測定装置・測定理論</span></h3>
             <ul class="topic-list">
-              <li><a class="published-topic" href="1_pdf/20261204_RHEED.pdf"><img src="2_image/note.svg" alt="" width="18" height="21"><span>RHEED</span><span class="topic-status">PDF ↗</span></a></li>
+              <li><a class="published-topic" href="#rheed-note"><img src="2_image/note.svg" alt="" width="18" height="21"><span>RHEED</span><span class="topic-status">手書き・清書版 ↑</span></a></li>
               <li><span class="planned-topic"><span>XRD/XRR</span><span class="topic-status">準備中</span></span></li>
               <li><span class="planned-topic"><span>SC Magnet</span><span class="topic-status">準備中</span></span></li>
               <li><span class="planned-topic"><span>MBE法</span><span class="topic-status">準備中</span></span></li>
               <li><span class="planned-topic"><span>抵抗測定(2Tと4T)</span><span class="topic-status">準備中</span></span></li>
-              <li><span class="planned-topic"><span>ホール測定</span><span class="topic-status">準備中</span></span></li>
+              <li><a class="published-topic" href="#hallbar-note"><img src="2_image/note.svg" alt="" width="18" height="21"><span>ホール測定（ホールバー）</span><span class="topic-status">手書き・清書版 ↑</span></a></li>
               <li><span class="planned-topic"><span>MR測定</span><span class="topic-status">準備中</span></span></li>
             </ul>
           </section>
